@@ -1,0 +1,7 @@
+{
+  "refinement": [[8, 8], [16, 16], [32, 32]],
+  "other_grids": [[8, 16], [16, 8], [16, 32], [32, 16]],
+  "tolerance": 1e-9,
+  "max_iterations": 80000,
+  "omega": 1.7
+}
