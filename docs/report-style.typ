@@ -1,7 +1,7 @@
 // Оформление из report_1-4/report.tex. Размеры страницы и титула заданы в миллиметрах.
 #let report-layout(body) = {
   set page(paper: "a4", margin: (left: 30mm, right: 15mm, y: 20mm), numbering: none)
-  set text(lang: "ru", font: ("Times New Roman", "Nimbus Roman"), size: 14pt,
+  set text(lang: "ru", font: ("Times New Roman", "Liberation Serif", "Nimbus Roman"), size: 14pt,
            hyphenate: false)
   set par(justify: true, leading: 0.67em, spacing: 0.32em,
           first-line-indent: (amount: 12.5mm, all: true))
@@ -26,13 +26,16 @@
   #for (i, title) in titles.enumerate() {
     row(87mm + i * (if course {9mm} else {11mm}), 16pt, title, bold: true)
   }
+  #let signature(y) = {
+    row(y, 12pt, rule, pos: right)
+    row(y + 3mm, 8pt, box(width: 61mm, align(center)[подпись, дата]), pos: right)
+  }
   #row(164mm, 12pt, pos: right)[Выполнил студент группы М8О-408Б-23]
-  #row(173mm, 12pt, pos: right)[Ибрагимов Далгат Магомедалиевич#rule]
-  #row(178.5mm, 8pt, pos: right)[подпись, дата#h(20mm)]
-  #row(185.5mm, 12pt, pos: right)[Проверил и принял]
-  #row(194mm, 12pt, pos: right)[#rule]
-  #row(199.2mm, 8pt, pos: right)[подпись, дата#h(20mm)]
-  #row(205.7mm, 12pt, pos: right)[с оценкой #rule]
+  #row(171mm, 12pt, pos: right)[Ибрагимов Далгат Магомедалиевич]
+  #signature(182mm)
+  #row(195mm, 12pt, pos: right)[Проверил и принял]
+  #signature(206mm)
+  #row(219mm, 12pt, pos: right)[с оценкой #rule]
   #row(264.5mm, 12pt)[Москва, 2026]
 ]
 
